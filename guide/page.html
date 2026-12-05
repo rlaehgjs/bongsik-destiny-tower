@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명의 탑 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game guide: friendly, exact, scannable
+   IDEA the in-game tower board, drawn card by card, explaining itself
+   PICTURE a full 8-floor card pyramid with one run played out (collision, insurance, set) at the top
+   COLOUR white / night ground, tower blue #2446c7 band, coral for failure, gold for 봉식이 cards
+   TYPE Do Hyeon display + Noto Sans KR text
+   LAYOUT header band with summary + pyramid; then numbered-free sections, each text beside its own small board */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#1a1b2e,#eceef8);--mut:light-dark(#585c75,#a6aac2);--line:light-dark(#dfe2ee,#2a2e42);--blue:light-dark(#2446c7,#8aa2ff);--band:light-dark(#2446c7,#18245e);--soft:light-dark(#eef1ff,#1b2240);--red:light-dark(#e2412a,#ff7d66);--gold:#f2b705;--bar:light-dark(#2446c7,#6f8cf5);--barz:light-dark(#e2412a,#f0654f);--grid:light-dark(#e6e8f0,#2a2e42);--card:light-dark(#ffffff,#1a1e30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.c,.num{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:var(--band);color:#fff;padding:34px 0 30px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+header h1{font-size:clamp(36px,6vw,54px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:#e3e8ff;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:18px}
+.facts div{background:color-mix(in srgb,#fff 12%,transparent);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font:400 22px "Do Hyeon",sans-serif;white-space:nowrap}
+.facts span{font-size:13.5px;color:#dfe5ff}
+.tower{background:color-mix(in srgb,#000 18%,transparent);border-radius:16px;padding:16px 12px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.6em;align-items:center;gap:6px;margin:5px 0}
+.row .l{font-size:13px;color:inherit;opacity:.8;white-space:nowrap}
+.row .r{font-size:12.5px;font-weight:700;white-space:nowrap}
+.cs{display:flex;justify-content:center;gap:5px}
+.c{width:calc((100% - 7*5px)/8);max-width:46px;aspect-ratio:3/4;border-radius:7px;display:grid;place-items:center;font-size:clamp(17px,2.6vw,25px);background:#fff;color:#1a1b2e;border:2px solid #fff}
+.c.b{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-size:clamp(14px,2vw,19px)}
+.c.h{background:repeating-linear-gradient(45deg,#6f86e8 0 5px,#5670db 5px 10px);border-color:#9fb0f2;color:#fff}
+.c.x{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
+.c.i{border-color:#7be0a5;box-shadow:0 0 0 3px #3fbf76}
+.c.e{background:transparent;border:2px dashed color-mix(in srgb,#fff 40%,transparent)}
+.lt .c{background:var(--card);color:var(--ink);border-color:var(--line)}
+.lt .c.b{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+.lt .c.h{background:repeating-linear-gradient(45deg,#6f86e8 0 5px,#5670db 5px 10px);color:#fff;border-color:#5670db}
+.lt .c.x{border-color:var(--red)}
+.lt .c.e{border-color:var(--line);background:transparent}
+.cap{font-size:13.5px;margin:10px 4px 0;opacity:.9}
+main section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:22px;margin:22px 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.board{border:1px solid var(--line);border-radius:14px;padding:14px 10px;background:var(--soft)}
+.board .row{grid-template-columns:3em minmax(0,1fr) 4.2em}
+.board .l{color:var(--mut)}
+.board .r{color:var(--blue)}
+.board .r.bad{color:var(--red)}
+p{margin:0 0 12px}
+ol,ul{margin:0 0 12px;padding-left:1.3em}
+li{margin:4px 0}
+.key{background:var(--soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.key b{color:var(--blue)}
+.formula{font:400 clamp(22px,3.4vw,30px)/1.3 "Do Hyeon",sans-serif;background:var(--soft);border-radius:12px;padding:14px 16px;margin:8px 0 14px}
+.formula em{font-style:normal;color:var(--blue)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.warn{color:var(--red);font-weight:700}
+.small{font-size:14px;color:var(--mut)}
+a{color:var(--blue)}
+
+.chart{position:relative;margin:6px 0 4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{fill:var(--mut);font-size:11px}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .lb{fill:var(--ink);font-size:12px;font-weight:500}
+.chart .hit{fill:transparent}
+.chart .hit:hover+.bk,.chart g.on .bk{opacity:.75}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap;display:none;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin:0 0 12px}
+.stats div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.stats b{display:block;font:400 24px "Do Hyeon",sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+.tail{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:14px}
+.tail .bar{height:12px}
+.tail .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details summary{cursor:pointer;color:var(--blue);margin:8px 0}
+details .scroll{max-height:420px;overflow:auto}
+footer{padding:26px 0 40px;font-size:14px;color:var(--mut)}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tail{grid-template-columns:6.2em minmax(0,1fr) auto;font-size:13px}.stats b{font-size:20px}body{font-size:16px}.row,.board .row{grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:4px}.cs{gap:3px}.c{width:calc((100% - 7*3px)/8)}table{font-size:13.5px}th,td{padding:7px 4px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<h1>운명의 탑, 처음이라면</h1>
+<p>카드가 깔린 탑을 한 층씩 내려가며 <b>언제 멈출지</b> 고르는 이벤트입니다. 멈춘 층의 카드 숫자만큼 코인을 받고, 욕심내다 터지면 0코인입니다.</p>
+<div class="facts">
+<div><b>12/4 ~ 12/17</b><span>23:59까지 · 이후 3일은 상점만</span></div>
+<div><b>하루 최대 10판</b><span>무료 5 + 광고 2 + 상점 3</span></div>
+<div><b>한 판 평균 약 15코인</b><span>잘 멈출 때 기준</span></div>
+</div>
+</div>
+<div class="tower" aria-label="탑의 모양 예시">
+<div id="hero"></div>
+<p class="cap">2층부터 아래로 내려갑니다. n층에는 카드가 n장, 1층의 1장은 뒤집힌 보험카드입니다.</p>
+</div>
+</div>
+</header>
+<main class="wrap">
+
+<section>
+<h2>한 판은 이렇게 흘러갑니다</h2>
+<div class="two">
+<div>
+<ol>
+<li><b>입장권 1장</b>을 내고 시작하면 2층 카드 2장이 바로 공개됩니다.</li>
+<li>매 층마다 둘 중 하나를 고릅니다.
+<ul><li><b>퇴각</b>: 지금 층의 코인을 받고 판을 끝냅니다.</li>
+<li><b>도전</b>: 다음 층 카드를 엽니다. 통과하면 다시 고르고, 실패하면 0코인으로 끝납니다.</li></ul></li>
+<li>8층까지 통과하면 자동으로 끝나고 <b>완주 보너스</b>를 받습니다.</li>
+</ol>
+<div class="key">코인은 <b>멈춘 층 하나만</b> 계산합니다. 2층·3층에서 본 숫자는 쌓이지 않고, 도전하는 순간 지금 층의 코인은 걸게 되는 판돈이 됩니다.</div>
+<p class="small">퇴각하면 남은 층에 어떤 카드가 있었는지 보여 줍니다(스킵 가능). 카드는 판을 시작할 때 이미 정해져 있다는 뜻입니다.</p>
+</div>
+<div>
+<h3 style="margin-top:0">입장권 모으기</h3>
+<div class="scroll"><table>
+<thead><tr><th>방법</th><th class="n">하루</th><th class="n">2주</th></tr></thead>
+<tbody>
+<tr><td>매일 지급</td><td class="n">5장</td><td class="n">70장</td></tr>
+<tr><td>광고 시청</td><td class="n">2장</td><td class="n">28장</td></tr>
+<tr><td>이벤트 상점: 마왕의 코인 30개 → 1장</td><td class="n">3장</td><td class="n">42장</td></tr>
+<tr><td><b>무과금 합계</b></td><td class="n"><b>10장</b></td><td class="n"><b>140장</b></td></tr>
+<tr><td>패키지 1 · 2 · 3 (각 5번까지)</td><td class="n" colspan="2">72 · 240 · 750장</td></tr>
+</tbody></table></div>
+<p class="small">이벤트가 끝난 뒤 3일 동안은 상점에서 교환만 할 수 있고, 그 뒤 남은 입장권은 1장당 마왕의 코인 5개로 바뀝니다.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>코인 계산</h2>
+<div class="formula">받는 코인 = 멈춘 층 카드 합 <em>× 세트 배수</em> <em>× 완주 2</em> <em>× 잭팟 2</em></div>
+<div class="two">
+<div>
+<ul>
+<li><b>카드 합</b>: 그 층 숫자를 모두 더한 값. 봉식이 카드는 0으로 칩니다.</li>
+<li><b>세트 배수</b>: 한 층이 모두 같은 숫자면 그 <b>층 번호</b>가 배수가 됩니다(2층 세트 ×2, 5층 세트 ×5). 이 배수는 <b>다음 층들에도 계속 붙고</b>, 더 아래층에서 새 세트가 나오면 그 번호로 바뀝니다. 세트가 없으면 ×1.</li>
+<li><b>완주</b>: 8층까지 가면 ×2.</li>
+<li><b>잭팟</b>: 완주했는데 보험카드를 한 번도 안 썼다면 ×2 더(합쳐서 ×4).</li>
+</ul>
+<p>공식 설명의 "세트는 하나만 유지"는 이전 세트를 잃는다는 뜻이 아니라, 세트 배수가 하나만 적용되고 더 큰 번호로 갈아 끼워진다는 뜻입니다.</p>
+</div>
+<div class="board lt" aria-label="세트 배수 예시">
+<div id="exSet"></div>
+<p class="cap">2층 <b>3·3 세트</b>로 배수 ×2가 생기고, 4층에서 퇴각하면 4층 합 16 × 2 = <b>32코인</b>.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>언제 터질까: 바로 위 두 장</h2>
+<div class="two">
+<div>
+<p>새 층의 카드 한 장은 <b>바로 위층에서 맞닿은 카드</b>(왼쪽 위·오른쪽 위, 양 끝 카드는 한 장)와 비교합니다. <b>같은 숫자가 하나라도 있으면 겹침</b>이고, 겹침은 곧 실패입니다.</p>
+<p>오른쪽 예시에서 4층 첫 카드 <b>5</b>는 위의 5와 맞닿아 겹칩니다. 반면 4층의 <b>2</b>는 위층에 2가 있어도 맞닿지 않은 자리라 괜찮습니다.</p>
+<div class="key">카드는 1~7이 각 7장, 봉식이 2장으로 모두 51장입니다. 아래층일수록 장수가 늘고 비교할 카드도 늘어나서 한 층을 통과하기가 빠르게 어려워집니다.</div>
+</div>
+<div class="board lt" aria-label="겹침 예시">
+<div id="exHit"></div>
+<p class="cap">빨간 테두리 = 위층과 겹친 카드.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>목숨은 딱 하나: 보험카드</h2>
+<div class="two">
+<div>
+<p>1층에 뒤집혀 있는 카드가 보험입니다. <b>첫 겹침</b>이 나오면 자동으로 뒤집혀서 겹친 카드와 자리를 바꿉니다.</p>
+<ul>
+<li>바뀐 보험카드도 <b>같은 자리에서 다시 검사</b>합니다. 이것도 겹치면 바로 실패입니다.</li>
+<li>보험은 한 판에 <b>한 번</b>뿐입니다. 같은 층에서 두 번째 겹침이 나오거나, 보험을 쓴 뒤 다른 층에서 겹치면 실패입니다.</li>
+<li>보험카드가 <b>봉식이</b>라면 그 층은 그대로 통과합니다.</li>
+<li>보험을 쓰면 8층을 가도 잭팟(×2)은 없습니다.</li>
+</ul>
+<p class="small">검사는 왼쪽 카드부터 차례로 합니다. 바뀐 카드는 그 층의 코인 계산에도 그대로 들어갑니다.</p>
+</div>
+<div class="board lt" aria-label="보험 예시">
+<div id="exIns"></div>
+<p class="cap">4층 첫 카드 5가 위의 5와 겹쳐 보험카드 <b>6</b>과 교체(초록 테두리). 6은 위의 5와 다르니 통과, 4층 합 6+4+3+1 = 14.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>봉식이 카드는 통과권</h2>
+<div class="two">
+<div>
+<p>새로 열린 층에 <b>봉식이 카드가 한 장이라도 있으면 그 층은 실패하지 않습니다</b>. 겹친 카드가 있어도 검사 자체를 하지 않고, 보험도 쓰지 않습니다.</p>
+<p>대신 봉식이는 0코인이라 그 층의 합은 줄어들고, 봉식이가 섞인 층은 세트가 될 수 없습니다. 51장 중 2장뿐이라 자주 나오지는 않습니다.</p>
+</div>
+<div class="board lt" aria-label="봉식이 예시">
+<div id="exBong"></div>
+<p class="cap">5층 첫 카드 2가 위의 2와 겹쳤지만 봉식이가 있어 통과(보험도 그대로). 합은 2+0+5+1+4 = 12.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>얼마나 버틸 수 있나</h2>
+<div class="two">
+<div>
+<p>매번 도전만 누른다고 할 때 각 층까지 살아남을 확률과, 그 층에서 무조건 멈추기로 정했을 때의 평균 코인입니다(한 판 기준, 시뮬레이션 수백만 판).</p>
+<div class="scroll"><table id="odds"><thead><tr><th>층</th><th class="n">도달 확률</th><th></th><th class="n">그 층에서 멈출 때 평균</th></tr></thead><tbody></tbody></table></div>
+<p>끝까지 가기로 정하면 평균이 3코인 정도로 오히려 손해입니다. 완주 확률은 약 3.7%뿐입니다.</p>
+</div>
+<div>
+<h3 style="margin-top:0">언제 멈출까: 간단한 기준</h3>
+<p class="small">세트가 없는 상태에서, 지금 층 코인이 아래 값 <b>이하면 도전</b>, 넘으면 퇴각. 이렇게만 해도 최선의 플레이와 거의 같은 평균(약 14.3코인)이 나옵니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>지금 층</th><th class="n">보험 남음</th><th class="n">보험 씀</th></tr></thead>
+<tbody>
+<tr><td>2층</td><td class="n">9 이하 도전</td><td class="n">–</td></tr>
+<tr><td>3층</td><td class="n">11 이하</td><td class="n">7 이하</td></tr>
+<tr><td>4층</td><td class="n">13 이하</td><td class="n">9 이하</td></tr>
+<tr><td>5층</td><td class="n">15 이하</td><td class="n">퇴각</td></tr>
+<tr><td>6층 이상</td><td class="n">대부분 퇴각</td><td class="n">퇴각</td></tr>
+</tbody></table></div>
+<p class="small">세트 배수가 붙어 있으면 코인이 커 보여도 계속 갈 가치가 있는 경우가 많습니다. 판마다 정확한 답은 <a href="../">운명의 탑 계산기</a>에 카드를 넣으면 나옵니다.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>한 판에 몇 코인을 받을까</h2>
+<p>매 층마다 '지금 멈출 때'와 '계속 갈 때'의 기대 코인을 비교해 더 나은 쪽을 고르는, 최선에 가까운 플레이로 <b id="dN"></b>판을 돌린 결과입니다.</p>
+<div class="stats" id="dStats"></div>
+<div class="chart" id="dChart" aria-label="한 판 코인 분포 그래프"></div>
+<p class="small">막대 하나 = 그 코인을 받을 확률. 빨간 막대는 실패(0코인). 막대에 마우스를 올리거나 누르면 정확한 값이 나옵니다. 30 이상에서 짝수가 많은 것은 세트 배수(×2, ×3…) 때문이고, 28코인이 튀는 것은 2층 7·7 세트(14×2)에서 바로 멈추는 판입니다.</p>
+<h3>드물게 나오는 큰 코인</h3>
+<div class="tail" id="dTail"></div>
+<details><summary>코인별 확률 전체 표</summary><div class="scroll"><table><thead><tr><th class="n">코인</th><th class="n">확률</th><th class="n">이 코인 이상</th></tr></thead><tbody id="dTable"></tbody></table></div></details>
+</section>
+
+<section>
+<h2>무엇을 살 수 있나</h2>
+<div class="two">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>상품</th><th class="n">코인</th><th class="n">한도</th></tr></thead>
+<tbody>
+<tr><td>궁극의 최강의 남자 스킨</td><td class="n">3,000</td><td class="n">1</td></tr>
+<tr><td>디펜스 캐릭터 모빌슈트</td><td class="n">3,000</td><td class="n">1</td></tr>
+<tr><td>디펜스 무기 쇼메이커</td><td class="n">3,000</td><td class="n">1</td></tr>
+<tr><td>증폭의 마법망치 ×6</td><td class="n">300</td><td class="n">2</td></tr>
+<tr><td>강화 큐브 ×1,500</td><td class="n">250</td><td class="n">2</td></tr>
+<tr><td>정령 30+3회 소환권 · 보급품 호출 30+3회</td><td class="n">200</td><td class="n">각 2</td></tr>
+<tr><td>P티켓</td><td class="n">200</td><td class="n">1</td></tr>
+<tr><td>매일 바뀌는 품목(망치·큐브·소환권·용옥·코어 등)</td><td class="n">30~250</td><td class="n">매일</td></tr>
+<tr><td>만능 포인트</td><td class="n">1·10·100</td><td class="n">무제한</td></tr>
+</tbody></table></div>
+<p class="small">게임 데이터 기준 목록이며, 일부만 추렸습니다.</p>
+</div>
+<div>
+<h3 style="margin-top:0">무과금이면</h3>
+<p>하루 10판씩 2주(140판)를 잘 멈추며 해도 <b>평균 약 <span data-k="free"></span>코인</b>입니다. 판이 많을수록 운이 서로 상쇄되어 결과가 평균 근처에 몰리기 때문에, 3,000코인 상품은 <span class="warn">무과금으로는 사실상 불가능</span>합니다(확률 <span data-k="freeP"></span>).</p>
+<p class="small">무과금이라면 3,000 상품 대신 망치·큐브·소환권 같은 중간 상품을 노리는 편이 낫습니다.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>과금하면 얼마나 받나</h2>
+<p>입장권 패키지는 11,000원 72장 · 32,000원 240장 · 109,000원 750장(각 5번까지)입니다. 무과금 140장에 패키지를 더했을 때 2주 동안 모이는 코인입니다. 같은 금액이면 입장권이 가장 많은 조합으로 계산했습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">과금</th><th>패키지</th><th class="n">입장권</th><th class="n">평균 코인</th><th class="n">10번 중 8번</th><th class="n">3,000 이상</th><th class="n">6,000 이상</th><th class="n">9,000 이상</th></tr></thead>
+<tbody id="fund"></tbody></table></div>
+<div class="key"><b>목표별 최소 과금</b>(3,000코인 상품: 스킨 · 모빌슈트 · 쇼메이커)<br>
+하나: <span data-k="g1"></span> · 둘: <span data-k="g2"></span> · 셋 모두: <span data-k="g3"></span></div>
+<p class="small">32,000원 패키지가 1,000원당 7.5장으로 가장 효율이 좋습니다(11,000원 6.5장, 109,000원 6.9장). 다만 목표가 딱 3,000·6,000코인이면 11,000원 패키지를 필요한 만큼 더하는 쪽이 총액이 적습니다. 모든 판을 최선으로 멈춘다는 가정이라, 감으로 하면 판당 1~3코인 낮아질 수 있습니다. 무과금 140장은 상점의 입장권(마왕의 코인 30개당 1장, 하루 3장)까지 모두 산 경우입니다.</p>
+</section>
+
+<section>
+<h2>참고로</h2>
+<ul>
+<li>이 설명은 게임 6.3.12 버전 데이터와 게임 앱 코드를 직접 확인해 정리한 것입니다. 실제 판정은 게임 서버가 합니다.</li>
+<li><b>확인하지 못한 점</b>: 2층 카드가 1층(보험카드)과도 비교되는지. 이 가이드와 확률은 비교하지 않는다고 보고 계산했습니다.</li>
+<li>확률과 평균은 카드가 매 판 공평하게 섞인다는 가정의 시뮬레이션 값입니다.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">비공식 팬 가이드 · 중년기사 김봉식 운명의 탑 (2026년 12월)</footer>
+<script>
+{
+const lab = v => v === 0 ? '봉' : v === 'h' ? '?' : v === null ? '' : String(v);
+// rows: [label, cards, rightText, marks{index:class}, rightClass]
+function board(rows) {
+  return rows.map(([l, cards, r, marks, rc]) => `<div class="row"><span class="l">${l}</span><div class="cs">${cards.map((v, i) => {
+    const cls = ['c', v === 0 ? 'b' : '', v === 'h' ? 'h' : '', v === null ? 'e' : '', marks && marks[i] ? marks[i] : ''].join(' ');
+    return `<span class="${cls}">${lab(v)}</span>`;
+  }).join('')}</div><span class="r ${rc || ''}">${r || ''}</span></div>`).join('');
+}
+const E = n => Array(n).fill(null);
+document.getElementById('hero').innerHTML = board([
+  ['1층', ['h'], '보험'], ['2층', [3, 3], '세트×2'], ['3층', [5, 1, 6], ''], ['4층', [2, 4, 7, 3], ''],
+  ['5층', [6, 0, 2, 5, 1], '봉식이'], ['6층', E(6), ''], ['7층', E(7), ''], ['8층', E(8), '완주']
+]);
+document.getElementById('exSet').innerHTML = board([
+  ['2층', [3, 3], '6×2=12'], ['3층', [6, 1, 5], '12×2=24'], ['4층', [2, 4, 3, 7], '16×2=32']
+]);
+document.getElementById('exHit').innerHTML = board([
+  ['3층', [5, 1, 2], ''], ['4층', [5, 2, 3, 6], '실패', { 0: 'x' }, 'bad']
+]);
+document.getElementById('exIns').innerHTML = board([
+  ['보험', ['h'], '1장'], ['3층', [5, 7, 2], ''], ['4층', [6, 4, 3, 1], '통과', { 0: 'i' }]
+]);
+document.getElementById('exBong').innerHTML = board([
+  ['4층', [2, 7, 6, 3], ''], ['5층', [2, 0, 5, 1, 4], '통과', { 0: 'x' }]
+]);
+var DIST = /*DIST*/null;
+var FUND = /*FUND*/null;
+const odds = [[2, 1, 8.6], [3, .899, 11.9], [4, .668, 11.8], [5, .417, 9.1], [6, .221, 5.8], [7, .099, 3.1], [8, .037, 3.1]];
+document.querySelector('#odds tbody').innerHTML = odds.map(([f, p, ev]) => `<tr><td>${f}층</td><td class="n">${(p * 100).toFixed(1)}%</td><td style="width:34%"><div class="bar"><i style="width:${p * 100}%"></i></div></td><td class="n">${ev.toFixed(1)}</td></tr>`).join('');
+}
+
+// ---- 한 판 분포
+{
+const fmt = (x, d = 1) => x.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+const pct = p => p >= 0.0995 ? fmt(p * 100, 1) + '%' : p >= 0.000995 ? fmt(p * 100, 2) + '%' : p > 0 ? fmt(p * 100, 3) + '%' : '0%';
+const once = p => p > 0 ? '약 ' + Math.round(1 / p).toLocaleString('ko-KR') + '판에 1번' : '–';
+const N = DIST.n, P = DIST.p.map(([v, c]) => [v, c / N]);
+const ge = v => P.filter(x => x[0] >= v).reduce((s, x) => s + x[1], 0);
+document.getElementById('dN').textContent = (N >= 1e8 ? (N / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '억' : Math.round(N / 1e4).toLocaleString('ko-KR') + '만');
+const p0 = P.find(x => x[0] === 0)[1];
+let acc = 0, med = 0; for (const [v, p] of P) { acc += p; if (acc >= 0.5) { med = v; break; } }
+document.getElementById('dStats').innerHTML = [[fmt(DIST.mean, 2) + '코인', '한 판 평균'], [pct(p0), '실패(0코인)'], [med + '코인', '중간값'], [pct(ge(40)), '40코인 이상'], [Math.max(...P.map(x => x[0])) + '코인', '나온 최고값']].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('');
+function drawChart() {
+// 막대그래프: 0~MAXV 각각 + 마지막 'MAXV+1 이상'
+const MAXV = 80, W = Math.round(Math.max(330, Math.min(760, document.getElementById('dChart').clientWidth || 760))), H = 300, L = 40, R = 8, T = 14, B = 34;
+const cols = []; for (let v = 0; v <= MAXV; v++) { const e = P.find(x => x[0] === v); cols.push({ v, p: e ? e[1] : 0, lab: v + '코인' }); }
+cols.push({ v: MAXV + 1, p: ge(MAXV + 1), lab: (MAXV + 1) + '코인 이상', tail: 1 });
+const ymax = Math.ceil(Math.max(...cols.map(c => c.p)) * 100 / 5) * 5 / 100;
+const bw = (W - L - R) / cols.length, x = i => L + i * bw, y = p => T + (H - T - B) * (1 - p / ymax);
+let g = '';
+for (let t = 0; t <= ymax + 1e-9; t += 0.05) g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${Math.round(t * 100)}%</text>`;
+for (const v of [0, 10, 20, 30, 40, 50, 60, 70]) g += `<text class="ax" x="${x(v) + bw / 2}" y="${H - B + 16}" text-anchor="middle">${v}</text>`;
+g += `<text class="ax" x="${x(MAXV + 1) + bw / 2}" y="${H - B + 16}" text-anchor="middle">81+</text><text class="ax" x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle">한 판에 받는 코인</text>`;
+const r = Math.min(2, bw / 2 - 1);
+cols.forEach((c, i) => {
+  const bwid = Math.max(1, bw - 2), x0 = x(i) + 1, top = y(c.p), h = Math.max(0, y(0) - top);
+  const path = h > 0 ? (h > r ? `M${x0},${y(0)}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + bwid - r}Q${x0 + bwid},${top} ${x0 + bwid},${top + r}V${y(0)}Z` : `M${x0},${y(0)}V${top}H${x0 + bwid}V${y(0)}Z`) : '';
+  g += `<g data-i="${i}"><rect class="hit" x="${x(i)}" y="${T}" width="${bw}" height="${H - T - B}"/>${path ? `<path class="bk" d="${path}" fill="var(${c.v === 0 ? '--barz' : '--bar'})"/>` : ''}</g>`;
+});
+const lab = (i, t, dy = -6) => `<text class="lb" x="${x(i) + bw / 2}" y="${y(cols[i].p) + dy}" text-anchor="${i < 3 ? 'start' : 'middle'}">${t}</text>`;
+const mode = cols.slice(1, MAXV + 1).reduce((a, c) => c.p > a.p ? c : a);
+g += lab(0, '실패 ' + pct(cols[0].p)) + lab(mode.v, mode.v + '코인 ' + pct(mode.p)) + lab(28, '28코인 ' + pct(cols[28].p));
+const box = document.getElementById('dChart');
+box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="한 판 코인별 확률 막대그래프">${g}</svg><div class="tip"></div>`;
+const tip = box.querySelector('.tip');
+const show = (gEl, ev) => {
+  const c = cols[+gEl.dataset.i]; box.querySelectorAll('g.on').forEach(e => e.classList.remove('on')); gEl.classList.add('on');
+  tip.innerHTML = `<b>${c.lab}${c.v === 0 ? ' (실패)' : ''}</b><br>확률 ${pct(c.p)}${c.tail ? '' : `<br>이 코인 이상 ${pct(ge(c.v))}`}`;
+  tip.style.display = 'block';
+  const br = box.getBoundingClientRect(), tw = tip.offsetWidth;
+  let lx = ev.clientX - br.left + 12; if (lx + tw > br.width) lx = ev.clientX - br.left - tw - 12;
+  tip.style.left = Math.max(0, lx) + 'px'; tip.style.top = Math.max(0, ev.clientY - br.top - 50) + 'px';
+};
+box.onpointermove = e => { const gEl = e.target.closest('g[data-i]'); gEl ? show(gEl, e) : (tip.style.display = 'none'); };
+box.onpointerleave = () => { tip.style.display = 'none'; box.querySelectorAll('g.on').forEach(e => e.classList.remove('on')); };
+}
+drawChart();
+let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(drawChart, 150); });
+// 꼬리
+const bins = [[40, 49], [50, 59], [60, 79], [80, 99], [100, 149], [150, 199], [200, 299], [300, 1e9]];
+const tb = bins.map(([a, b]) => [a, b, P.filter(x => x[0] >= a && x[0] <= b).reduce((s, x) => s + x[1], 0)]);
+const tmax = Math.max(...tb.map(t => t[2]));
+document.getElementById('dTail').innerHTML = tb.map(([a, b, p]) => `<span>${b > 1e8 ? a + '코인 이상' : a + '~' + b + '코인'}</span><div class="bar"><i style="width:${Math.max(0.5, p / tmax * 100)}%"></i></div><span class="r">${pct(p)}<br><small class="small">${once(p)}</small></span>`).join('');
+let cum = 1;
+document.getElementById('dTable').innerHTML = P.map(([v, p]) => { const row = `<tr><td class="n">${v}</td><td class="n">${pct(p)}</td><td class="n">${pct(cum)}</td></tr>`; cum -= p; return row; }).join('');
+// 과금 표
+document.getElementById('fund').innerHTML = FUND.rows.map(r => `<tr><td class="n">${r.cost ? r.cost.toLocaleString('ko-KR') + '원' : '0원'}</td><td>${r.label}</td><td class="n">${r.t}장</td><td class="n">${Math.round(r.mean / 10) * 10 === 0 ? 0 : (Math.round(r.mean / 10) * 10).toLocaleString('ko-KR')}</td><td class="n">${r.lo.toLocaleString('ko-KR')}~${r.hi.toLocaleString('ko-KR')}</td>${[r.p3, r.p6, r.p9].map(p => `<td class="n">${p}</td>`).join('')}</tr>`).join('');
+document.querySelectorAll('[data-k]').forEach(e => e.textContent = FUND.keys[e.dataset.k]);
+}
+</script>
+</body>
+</html>
