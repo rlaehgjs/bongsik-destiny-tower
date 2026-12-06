@@ -47,7 +47,7 @@ lines = [
     "",
     f"- 시뮬레이션 {tot:,}판 (`sim_opt.js`, 난수 xoshiro128**, 시드 {len(parts)}개, 매 층 지금 코인 vs {K}번 굴린 '계속' 기대값으로 결정), "
     f"평균 **{mean:.3f}코인**, 표준편차 {sd:.2f}, 실패 {h.get(0, 0) / tot:.2%}, 최고 {max(h)}.",
-    "- 규칙: RULES.md. 2층이 보험카드와 비교되지 않는다고 가정. 1% 근처 값의 확률 오차 ±0.001%p 정도.",
+    "- 규칙: RULES.md. 2층이 보험카드와 비교되지 않는다고 가정. 확률은 소수(1 = 100%)로 8자리까지(1억 판 → 한 판 ≈ 0.00000001). 0.01 근처 값의 오차 ±0.00001 정도.",
     "- 2026-12-06 이전 판(100,100,000판)은 난수 주기(xorshift32, 약 161만 판마다 반복) 때문에 실제로는 서로 다른 판 약 160만 개였음 → 다시 계산.",
     "",
     "| 코인 | 확률 | 이 코인 이상 | 판 수 |",
@@ -55,7 +55,7 @@ lines = [
 ]
 above = tot
 for k in sorted(h):
-    lines.append(f"| {k} | {h[k] / tot:.5%} | {above / tot:.5%} | {h[k]:,} |")
+    lines.append(f"| {k} | {h[k] / tot:.8f} | {above / tot:.8f} | {h[k]:,} |")
     above -= h[k]
 (D / "최적플레이_코인분포.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("hist_opt.json, 최적플레이_코인분포.md 저장")

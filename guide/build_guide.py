@@ -49,7 +49,7 @@ for t, (cost, cnt) in sorted(best.items(), key=lambda x: (x[1][0], -x[0])):
     rows.append({"cost": cost, "label": label, "t": t, "mean": t * mean, "lo": lo, "hi": hi,
                  "q3": float(r[3000:].sum()), "q6": float(r[6000:].sum()), "q9": float(r[9000:].sum())})
 for r in rows:
-    r["p3"], r["p6"], r["p9"] = ptxt(r.pop("q3")), ptxt(r.pop("q6")), ptxt(r.pop("q9"))
+    r["p3"], r["p6"], r["p9"] = (f"{min(1.0, max(0.0, r.pop(k))):.8f}" for k in ("q3", "q6", "q9"))  # 표는 소수 8자리(1억 판 → 10^-8)
 
 def goal(key, thr):
     out = []

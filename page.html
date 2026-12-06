@@ -166,7 +166,7 @@ details li{margin:4px 0}
 <p class="note">막대 하나 = 그 코인을 받을 확률. 빨간 막대는 실패(0코인). 막대에 마우스를 올리거나 누르면 정확한 값이 나옵니다. 30 이상에서 짝수가 많은 것은 세트 배수 때문이고, 28코인은 2층 7·7 세트(14×2)에서 바로 멈추는 판입니다.</p>
 <h3>드물게 나오는 큰 코인</h3>
 <div class="tail" id="dTail"></div>
-<details><summary>코인별 확률 전체 표</summary><div class="scroll"><table><thead><tr><th>코인</th><th>확률</th><th>이 코인 이상</th></tr></thead><tbody id="dTable"></tbody></table></div></details>
+<details><summary>코인별 확률 전체 표</summary><div class="scroll"><table><thead><tr><th>코인</th><th>확률</th><th>이 코인 이상</th></tr></thead><tbody id="dTable"></tbody></table></div><p class="note">확률은 소수(1 = 100%)로 8자리까지 적었습니다. 1억 판에서 1판 ≈ 0.00000001입니다.</p></details>
 <p class="note">과금 금액별 2주 예상 코인과 규칙 설명은 <a href="guide/" style="color:var(--blue)">운명의 탑 가이드</a>에 있습니다.</p>
 </div>
 </div>
@@ -227,7 +227,8 @@ const tb = bins.map(([a, b]) => [a, b, P.filter(x => x[0] >= a && x[0] <= b).red
 const tmax = Math.max(...tb.map(t => t[2]));
 document.getElementById('dTail').innerHTML = tb.map(([a, b, p]) => `<span>${b > 1e8 ? a + '코인 이상' : a + '~' + b + '코인'}</span><div class="bar"><i style="width:${Math.max(0.5, p / tmax * 100)}%"></i></div><span class="r">${pct(p)}<br><small class="small">${once(p)}</small></span>`).join('');
 let cum = 1;
-document.getElementById('dTable').innerHTML = P.map(([v, p]) => { const row = `<tr><td class="n">${v}</td><td class="n">${pct(p)}</td><td class="n">${pct(cum)}</td></tr>`; cum -= p; return row; }).join('');
+const d8 = x => Math.min(1, Math.max(0, x)).toFixed(8);
+document.getElementById('dTable').innerHTML = P.map(([v, p]) => { const row = `<tr><td class="n">${v}</td><td class="n">${d8(p)}</td><td class="n">${d8(cum)}</td></tr>`; cum -= p; return row; }).join('');
 }
 </script>
 <script>
