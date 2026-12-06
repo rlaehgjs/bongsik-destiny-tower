@@ -92,6 +92,7 @@ details .scroll{max-height:420px;overflow:auto}
 footer{padding:26px 0 40px;font-size:14px;color:var(--mut)}
 @media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tail{grid-template-columns:6.2em minmax(0,1fr) auto;font-size:13px}.stats b{font-size:20px}body{font-size:16px}.row,.board .row{grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:4px}.cs{gap:3px}.c{width:calc((100% - 7*3px)/8)}table{font-size:13.5px}th,td{padding:7px 4px}}
+tr.now td{font-weight:700}
 </style>
 </head>
 <body>
@@ -289,6 +290,16 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--mut)}
 </section>
 
 <section>
+<h2>이벤트가 더 길었다면 (무과금)</h2>
+<p>과금 없이 이벤트 기간만 늘어난다고 할 때 3,000코인(상품 하나)을 모을 확률입니다. 입장권을 매일 빠짐없이 다 받고, 모든 판을 최선에 가깝게 멈춘다고 가정했습니다. 실제 이벤트는 14일입니다.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n" rowspan="2">기간</th><th class="n" colspan="4">하루 10장 (매일 5 + 광고 2 + 상점 3)</th><th class="n" colspan="4">하루 7장 (상점 교환 없이)</th></tr>
+<tr><th class="n">입장권</th><th class="n">평균 코인</th><th class="n">10번 중 8번</th><th class="n">3,000 이상</th><th class="n">입장권</th><th class="n">평균 코인</th><th class="n">10번 중 8번</th><th class="n">3,000 이상</th></tr></thead>
+<tbody id="days"></tbody></table></div>
+<p class="small">확률은 소수로 적었습니다(1 = 100%). 소수 8자리에서 반올림하므로 1.00000000은 "0.99999999보다 높음", 0.00000000은 "0.000000005보다 낮음"이라는 뜻입니다. 하루 10장은 상점 교환에 마왕의 코인이 하루 90개 있다는 전제입니다. 평균이 3,000 근처를 지나는 며칠 사이에 확률이 0에서 1 가까이로 빠르게 바뀝니다.</p>
+</section>
+
+<section>
 <h2>참고로</h2>
 <ul>
 <li>이 설명은 게임 6.3.12 버전 데이터와 게임 앱 코드를 직접 확인해 정리한 것입니다. 실제 판정은 게임 서버가 합니다.</li>
@@ -389,6 +400,10 @@ document.getElementById('dTable').innerHTML = P.map(([v, p]) => { const row = `<
 // 과금 표
 document.getElementById('fund').innerHTML = FUND.rows.map(r => `<tr><td class="n">${r.cost ? r.cost.toLocaleString('ko-KR') + '원' : '0원'}</td><td>${r.label}</td><td class="n">${r.t}장</td><td class="n">${Math.round(r.mean / 10) * 10 === 0 ? 0 : (Math.round(r.mean / 10) * 10).toLocaleString('ko-KR')}</td><td class="n">${r.lo.toLocaleString('ko-KR')}~${r.hi.toLocaleString('ko-KR')}</td>${[r.p3, r.p6, r.p9].map(p => `<td class="n">${p}</td>`).join('')}</tr>`).join('');
 document.querySelectorAll('[data-k]').forEach(e => e.textContent = FUND.keys[e.dataset.k]);
+// 무과금 기간별 표
+const dc = o => `<td class="n">${o.t}장</td><td class="n">${o.mean.toLocaleString('ko-KR')}</td><td class="n">${o.lo.toLocaleString('ko-KR')}~${o.hi.toLocaleString('ko-KR')}</td><td class="n">${o.p}</td>`;
+document.getElementById('days').innerHTML = FUND.days.map(x => `<tr${x.d === 14 ? ' class="now"' : ''}><td class="n">${x.d}일${x.d === 14 ? ' (실제)' : x.d === 21 ? ' (3주)' : x.d === 28 ? ' (4주)' : ''}</td>${dc(x.a)}${dc(x.b)}</tr>`).join('');
+
 }
 </script>
 </body>

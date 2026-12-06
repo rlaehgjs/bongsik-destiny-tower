@@ -67,7 +67,16 @@ free = total(140)
 keys = {"free": f"{round(140 * mean, -1):,.0f}", "freeP": ptxt(float(free[3000:].sum())),
         "g1": goal("g1", 3000), "g2": goal("g2", 6000), "g3": goal("g3", 9000)}
 DIST = {"n": N, "mean": mean, "sd": sd, "p": sorted([k, v] for k, v in h.items())}
-FUND = {"rows": rows, "keys": keys}
+def dayrow(t):
+    r = total(t); c = np.cumsum(r)
+    return {"t": t, "mean": round(t * mean), "lo": int(np.searchsorted(c, 0.1)), "hi": int(np.searchsorted(c, 0.9)),
+            "p": f"{min(1.0, max(0.0, float(r[3000:].sum()))):.8f}"}
+
+# 무과금 기간별(이벤트가 d일이라면): 하루 10장(매일 5 + 광고 2 + 상점 3) / 하루 7장(상점 교환 없이)
+DAYS = [{"d": dd, "a": dayrow(10 * dd), "b": dayrow(7 * dd)} for dd in range(14, 35)]
+for x in DAYS:
+    print(x["d"], x["a"]["p"], x["b"]["p"])
+FUND = {"rows": rows, "keys": keys, "days": DAYS}
 page = (here / "page.html").read_text(encoding="utf-8")
 assert "/*DIST*/null" in page and "/*FUND*/null" in page
 page = page.replace("/*DIST*/null", json.dumps(DIST, separators=(",", ":"))).replace("/*FUND*/null", json.dumps(FUND, ensure_ascii=False, separators=(",", ":")))
