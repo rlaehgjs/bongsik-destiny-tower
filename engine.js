@@ -2,9 +2,29 @@
 // 카드 값 0 = 봉식이, 1~7 = 숫자. n층 카드 n장, 1층 = 보험카드(숨김).
 const TowerEngine = (() => {
   const DECK = [2, 7, 7, 7, 7, 7, 7, 7];
-  let seed = 0x2545F491;
-  function rnd() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
-  function reseed(s) { seed = (s >>> 0) || 0x2545F491; }
+  // xoshiro128** (주기 2^128−1). 예전 xorshift32는 주기 2^32−1이라 한 판에 난수 ~2,700개를 쓰는
+  // 최적 근사 시뮬레이션이 약 161만 판마다 같은 판을 되풀이했음 → 교체(2026-12-06).
+  let s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+  const rotl = (x, k) => (x << k) | (x >>> (32 - k));
+  function rnd() {
+    const r = Math.imul(rotl(Math.imul(s1, 5), 7), 9) >>> 0;
+    const t = s1 << 9;
+    s2 ^= s0; s3 ^= s1; s1 ^= s2; s0 ^= s3; s2 ^= t; s3 = rotl(s3, 11);
+    return r / 4294967296;
+  }
+  function reseed(s) {  // splitmix32로 시드 하나를 상태 4개로 펼침
+    let x = (s >>> 0) || 0x2545F491;
+    const sm = () => {
+      x = (x + 0x9E3779B9) | 0;
+      let z = x;
+      z = Math.imul(z ^ (z >>> 16), 0x85EBCA6B);
+      z = Math.imul(z ^ (z >>> 13), 0xC2B2AE35);
+      return (z ^ (z >>> 16)) | 0;
+    };
+    s0 = sm(); s1 = sm(); s2 = sm(); s3 = sm();
+    if (!(s0 | s1 | s2 | s3)) s0 = 1;
+  }
+  reseed(0x2545F491);
 
   function draw(pool, st) {
     let r = Math.floor(rnd() * st.n);
