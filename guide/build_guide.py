@@ -49,7 +49,7 @@ for t, (cost, cnt) in sorted(best.items(), key=lambda x: (x[1][0], -x[0])):
     rows.append({"cost": cost, "label": label, "t": t, "mean": t * mean, "lo": lo, "hi": hi,
                  "q3": float(r[3000:].sum()), "q6": float(r[6000:].sum()), "q9": float(r[9000:].sum())})
 for r in rows:
-    r["p3"], r["p6"], r["p9"] = (f"{min(1.0, max(0.0, r.pop(k))):.8f}" for k in ("q3", "q6", "q9"))  # 표는 소수 8자리(1억 판 → 10^-8)
+    r["p3"], r["p6"], r["p9"] = (f"{min(1.0, max(0.0, r.pop(k))):.6%}" for k in ("q3", "q6", "q9"))  # 표는 % 소수 6자리(1억 판 → 10^-8)
 
 def goal(key, thr):
     out = []
@@ -70,7 +70,7 @@ DIST = {"n": N, "mean": mean, "sd": sd, "p": sorted([k, v] for k, v in h.items()
 def dayrow(t):
     r = total(t); c = np.cumsum(r)
     return {"t": t, "mean": round(t * mean), "lo": int(np.searchsorted(c, 0.1)), "hi": int(np.searchsorted(c, 0.9)),
-            "p": f"{min(1.0, max(0.0, float(r[3000:].sum()))):.8f}"}
+            "p": f"{min(1.0, max(0.0, float(r[3000:].sum()))):.6%}"}
 
 # 무과금 기간별(이벤트가 d일이라면): 하루 10장(매일 5 + 광고 2 + 상점 3) / 하루 7장(상점 교환 없이)
 DAYS = [{"d": dd, "a": dayrow(10 * dd), "b": dayrow(7 * dd)} for dd in range(14, 35)]
